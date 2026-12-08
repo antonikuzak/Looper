@@ -8,6 +8,7 @@ Najnowsze na górze. Daty i godziny według czasu polskiego.
   (najwyżej 6 półtonów, Fis/Ges w dół). W każdej tonacji ∞ (zmienia przycisk Następna ›, na końcu przejścia pętli)
   albo 1–32 razy. Pasek nad transportem: tonacja, następna, powtórzenie, ‹ Poprzednia / Następna ›, Zakończ.
   Tonacja nagrania (domyślnie C) do nazw, zapamiętana w części. Eksport MP3 jednego koła.
+- Nowy adres aplikacji: https://antonikuzak.github.io/Looper/ (konto na GitHubie zmieniło nazwę; stary adres nie działa).
 
 ## 2026-11-08 (wieczór)
 - Zamknięcie kłódki zwija kartę Pętla i wyłącza lupę (gra cała pętla); otwarcie kłódki rozwija kartę.

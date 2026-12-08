@@ -12,7 +12,7 @@ Prosta aplikacja do ćwiczenia z nagraniami z Dyktafonu na iPhonie i iPadzie.
 - sesje (lista, nazwy, kopie, pliki `.looper`) i kopia zapasowa wszystkich sesji w jednym pliku
 - działa offline po dodaniu do ekranu początkowego, pamięta ostatnią sesję
 
-Otwórz: https://ybrfb59myp-arch.github.io/Looper/  
+Otwórz: https://antonikuzak.github.io/Looper/  
 W Safari: Udostępnij → **Do ekranu początkowego**. Na Androidzie w Chrome: **Zainstaluj aplikację**.
 
 Nagrania zostają na urządzeniu. Aplikacja niczego nie wysyła.

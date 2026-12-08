@@ -12,8 +12,14 @@ Najważniejsze funkcje: pętla A–B, tempo −50…+50% bez zmiany wysokości, 
 dowolna liczba śladów z nagrywaniem do każdego z nich, mikser (dB, mute, solo), części A/B/C
 z sekwencją (np. A×4, B×2), ćwiczenie pętli w 12 tonacjach po kole kwintowym, sesje, eksport MP3, kopia zapasowa.
 
-- Adres: https://ybrfb59myp-arch.github.io/Looper/ (zainstalowana na ekranie początkowym iPhone'a i iPada)
-- Repozytorium: `ybrfb59myp-arch/Looper`, gałąź `main`, publikowana przez GitHub Pages
+- Adres: https://antonikuzak.github.io/Looper/ (zainstalowana na ekranie początkowym iPhone'a i iPada)
+- Repozytorium: `antonikuzak/Looper`, gałąź `main`, publikowana przez GitHub Pages
+- **Zmiana adresu (zauważona 2026-12-08):** konto na GitHubie zmieniło nazwę z `ybrfb59myp-arch` na `antonikuzak`.
+  Git przekierowuje stare repozytorium, ale strona pod starym adresem `ybrfb59myp-arch.github.io/Looper/` już nie działa,
+  a GitHub nie przekierowuje stron. Ikony zainstalowane ze starego adresu działają dalej z pamięci offline, ale nie dostają
+  aktualizacji, a ich sesje są przypisane do starego adresu. Przeniesienie: w starej aplikacji ☰ → Ustawienia → Kopia
+  zapasowa, potem nowy adres w Safari → Do ekranu początkowego → ☰ → Ustawienia → Przywróć (osobno na iPhonie i iPadzie).
+  W nowej sesji Claude dołączaj repozytorium pod nową nazwą (`antonikuzak/Looper`).
 
 ## Zasady współpracy z właścicielem (ważne)
 
@@ -35,7 +41,7 @@ z sekwencją (np. A×4, B×2), ćwiczenie pętli w 12 tonacjach po kole kwintowy
    **Bez nowej wersji `sw.js` zainstalowane aplikacje nie zauważą aktualizacji.**
 3. Testy (patrz niżej), potem commit i `git push origin HEAD:main`.
 4. Wdrożenie trwa ok. 30–60 s. Sprawdzenie:
-   `gh api "repos/ybrfb59myp-arch/Looper/actions/runs?per_page=1" --jq '.workflow_runs[0] | "\(.head_sha[0:7]) \(.status) \(.conclusion)"'`
+   `gh api "repos/antonikuzak/Looper/actions/runs?per_page=1" --jq '.workflow_runs[0] | "\(.head_sha[0:7]) \(.status) \(.conclusion)"'`
 5. Aplikacja na urządzeniu sprawdza aktualizację przy starcie i przy każdym powrocie do niej.
    Gdy nowy service worker przejmie stronę, pojawia się pasek z przyciskiem **Odśwież**.
 
