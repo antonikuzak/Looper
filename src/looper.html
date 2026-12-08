@@ -278,6 +278,34 @@ canvas.locked{cursor:default;touch-action:pan-y}
 .fx-btns{display:flex;gap:6px}
 .fx-btns .btn{min-height:36px;min-width:40px}
 .scale{display:flex;justify-content:space-between;font-family:var(--font-num);font-size:.72rem;color:var(--muted);padding:0 4px}
+/* 12 keys round the circle of fifths: settings in the tempo card, live bar above the transport */
+.circ-lbl{font-weight:800;font-size:.95rem}
+.seg.circ-dir{display:grid;grid-template-columns:1fr 1fr;width:100%;margin-top:6px}
+.seg.circ-dir .btn{flex-direction:column;gap:1px;min-height:54px;line-height:1.15}
+.circ-dir small{font-family:var(--font-num);font-weight:600;font-size:.74rem;opacity:.8;white-space:nowrap}
+.circ-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.circ-opt{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:.76rem;font-weight:700;color:var(--muted)}
+.circ-opt select{appearance:none;-webkit-appearance:none;width:100%;min-width:0;font:inherit;font-size:1rem;font-weight:800;color:var(--ink);border:1px solid var(--line);border-radius:10px;
+  min-height:42px;padding:6px 30px 6px 12px;cursor:pointer;
+  background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center}
+.circ-opt select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.circ-go{margin-top:10px;width:100%}
+#fxCard.circ-on .semi-item{opacity:.4;pointer-events:none}
+.circ-bar{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);gap:8px}
+.circ-top{display:flex;align-items:center;gap:8px}
+.circ-title{flex:1;min-width:0;font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.circ-title span{color:var(--accent-ink)}
+.circ-count{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-weight:800;font-size:.9rem;color:var(--muted)}
+.circ-mid{display:flex;align-items:center;gap:12px}
+.circ-now{flex:1;min-width:0;display:flex;flex-direction:column}
+.circ-now b{font-size:3.2rem;line-height:1;font-weight:800;color:var(--accent-ink);letter-spacing:-.02em}
+.circ-now small{font-size:.85rem;font-weight:700;color:var(--muted);margin-top:4px}
+.circ-next{flex:none;display:flex;flex-direction:column;align-items:center;min-width:96px;padding:6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--sunk)}
+.circ-next small{font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.circ-next b{font-size:1.7rem;line-height:1.15;font-weight:800}
+.circ-next.pending{background:var(--accent);border-color:var(--accent)}
+.circ-next.pending small,.circ-next.pending b{color:var(--on-accent)}
+.circ-rep{margin:0;font-size:.85rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .busy{display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--muted);font-weight:700}
 .busy .bar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .busy .bar span{display:block;height:100%;width:0;background:var(--accent)}
@@ -423,6 +451,7 @@ body.recording #tracks .trk-name{pointer-events:none;opacity:.45}
         <li><strong>Pętla:</strong> przeciągnij palcem po przebiegu, a potem dostrój A i B w karcie <strong>Pętla</strong> strzałkami ← (wcześniej) i → (później). Znaczniki A i B możesz też przeciągać. <strong>Kłódka</strong> blokuje pętlę i przebieg przed przypadkowym dotknięciem; przesuwając palcem po przebiegu w górę i w dół, przewijasz wtedy ekran. Zamknięcie kłódki zwija kartę Pętla i wyłącza lupę, a otwarcie z powrotem rozwija kartę.</li>
         <li><strong>Lupa przejścia</strong> (pigułka z lupą obok A i B w karcie Pętla): przesuń ją w prawo, a zamiast całej pętli zagra w kółko tylko jej końcówka i zaraz po niej początek, razem do 5 sekund. Tak łatwo dostroisz strzałkami samo przejście z B na A. Przesunięcie do końca w lewo wyłącza lupę; wyłącza się też sama po zmianie części.</li>
         <li><strong>Tempo i transpozycja</strong> działają na wszystkie ślady otwartej części. Każda część (A, B, C) ma własne tempo i tonację, a sekwencja gra każdą część w jej ustawieniach. Tempo zmienia się bez zmiany wysokości dźwięku, a transpozycja bez zmiany tempa.</li>
+        <li><strong>12 tonacji</strong> (karta Tempo i tonacja): zaznacz pętlę, wybierz kierunek po kole kwintowym (<strong>w prawo</strong> C G D A…, <strong>w lewo</strong> C F B Es…) i ile razy pętla ma zagrać w każdej tonacji, potem stuknij <strong>Ćwicz w 12 tonacjach</strong>. Pętla gra bez przerw kolejno we wszystkich tonacjach i dalej w kółko. Każda tonacja jest jak najbliżej oryginału: najwyżej 6 półtonów, a Fis/Ges zawsze w dół. Przy <strong>∞</strong> tonacja zmienia się dopiero po stuknięciu <strong>Następna ›</strong>, na końcu bieżącego przejścia pętli (<strong>‹ Poprzednia</strong> cofa). Żółty przycisk wraca do oryginału, a <strong>Zakończ</strong> kończy ćwiczenie. Ustaw <strong>tonację nagrania</strong>, żeby widzieć prawdziwe nazwy tonacji (w brzmieniu). <strong>Eksportuj MP3 → 12 tonacji</strong> zgrywa jedno pełne koło.</li>
         <li><strong>Części A, B, C:</strong> każda ma własne ślady, nagrania, pętlę, mikser, tempo i tonację. Kopiowanie części przenosi też jej tempo i tonację. Kropka przy literze oznacza, że część ma nagrania.</li>
         <li><strong>Kopiowanie części:</strong> przycisk z dwoma kwadracikami obok liter kopiuje całą bieżącą część (ślady, pętlę, mikser) do innej. Potem podmieniasz w kopii tylko tę partię, którą chcesz zmienić.</li>
         <li><strong>Sekwencja:</strong> klocki typu A×4, B×2. Stuknij klocek, żeby kółkiem wybrać część i liczbę powtórzeń (1–32), albo <strong>+</strong>, żeby dodać nowy. Przełącz na <strong>Sekwencja</strong> i stuknij ▶: każda część gra swoją pętlę (albo całość, gdy pętli nie ma) tyle razy, ile ustawisz, a po ostatnim klocku wszystko wraca na początek.</li>
@@ -495,10 +524,11 @@ body.recording #tracks .trk-name{pointer-events:none;opacity:.45}
     </div>
     <div id="bounceSheet" class="sheet" hidden>
       <p class="sheet-title" id="bounceTitle">Co zgrać do MP3?</p>
-      <div class="grid3" id="bounceChoice">
+      <div class="grid2" id="bounceChoice">
         <button id="bounceAll" class="btn sm" type="button">Ta część</button>
         <button id="bounceLoop" class="btn sm" type="button">Tylko pętla</button>
         <button id="bounceSeq" class="btn sm" type="button">Cała sekwencja</button>
+        <button id="bounceCircle" class="btn sm" type="button">12 tonacji</button>
       </div>
       <div id="bounceProg" class="busy" hidden><div class="bar"><span id="bounceBar"></span></div><span id="bounceTxt">0%</span></div>
       <div class="grid2" id="bounceDone" hidden>
@@ -537,6 +567,23 @@ body.recording #tracks .trk-name{pointer-events:none;opacity:.45}
     </div>
   </section>
   </div>
+
+  <section id="circBar" class="card circ-bar lockable" aria-label="Ćwiczenie w 12 tonacjach" hidden>
+    <div class="circ-top">
+      <span class="circ-title">12 tonacji <span id="circDirTxt">w prawo</span></span>
+      <span id="circCount" class="circ-count">1/12</span>
+      <button id="circEnd" class="btn xs" type="button">Zakończ</button>
+    </div>
+    <div class="circ-mid">
+      <div class="circ-now" aria-live="polite"><b id="circNow">C</b><small id="circShift">oryginał</small></div>
+      <div id="circNextBox" class="circ-next"><small id="circNextLbl">następna</small><b id="circNext">G</b></div>
+    </div>
+    <p id="circRep" class="circ-rep">powtórzenie 1</p>
+    <div class="grid2">
+      <button id="circPrev" class="btn" type="button">‹ Poprzednia</button>
+      <button id="circFwd" class="btn" type="button">Następna ›</button>
+    </div>
+  </section>
 
   <section class="transport lockable" aria-label="Odtwarzanie">
     <button id="toStart" class="btn tbtn start" type="button" aria-label="Od początku (od A, gdy jest pętla)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5.5 5h2.6v14H5.5zM19 5.2v13.6L9.2 12z" fill="currentColor"/></svg></button>
@@ -593,7 +640,7 @@ body.recording #tracks .trk-name{pointer-events:none;opacity:.45}
       <input id="tempo" type="range" min="-50" max="50" step="1" value="0">
       <div class="scale"><span>−50%</span><span>0</span><span>+50%</span></div>
     </div>
-    <div class="fx-item">
+    <div class="fx-item semi-item">
       <div class="fx-head">
         <label for="semi">Transpozycja</label>
         <output id="semiV" for="semi">bez zmian</output>
@@ -605,6 +652,21 @@ body.recording #tracks .trk-name{pointer-events:none;opacity:.45}
       </div>
       <input id="semi" type="range" min="-7" max="7" step="1" value="0">
       <div class="scale"><span>−7</span><span>0</span><span>+7</span></div>
+    </div>
+    <div class="fx-item circ-item">
+      <div class="fx-head">
+        <span class="circ-lbl">12 tonacji</span>
+        <output id="circInfo">po kole kwintowym</output>
+      </div>
+      <div class="seg circ-dir" role="group" aria-label="Kierunek po kole kwintowym">
+        <button class="btn" type="button" data-cdir="1" aria-pressed="true"><span>W prawo</span><small id="circHintR">C G D A…</small></button>
+        <button class="btn" type="button" data-cdir="-1" aria-pressed="false"><span>W lewo</span><small id="circHintL">C F B Es…</small></button>
+      </div>
+      <div class="circ-opts">
+        <label class="circ-opt"><span>W każdej tonacji</span><select id="circN"></select></label>
+        <label class="circ-opt"><span>Tonacja nagrania</span><select id="circKey"></select></label>
+      </div>
+      <button id="circStart" class="btn accent circ-go" type="button">Ćwicz w 12 tonacjach</button>
     </div>
     </div>
     <div id="busy" class="busy" role="status" hidden>
@@ -640,7 +702,8 @@ let ctx = null;
 let slots = [];                       // { id, name, raw: Float32Array|null, dur, vol, offset, max, src, open }
 let nextId = 1;
 let tempoPct = 0, semi = 0;
-let R = null;                         // render { T, D, sr, bufs: {id: AudioBuffer}, dur, len }
+let origKey = 0;                      // key of the recording (0 = C … 11 = H), for the names in the 12-keys exercise
+let R = null;                        // render { T, D, sr, bufs: {id: AudioBuffer}, dur, len }
 let renderDirty = false;
 let playR = null;
 let srcs = [], gains = {}, token = 0;
@@ -785,7 +848,7 @@ function freshCtx(){
 }
 function wakeAudio(){
   if (!ctx){ getCtx(); }
-  const busy = playing || seqPlaying || rec || recStarting;
+  const busy = playing || seqPlaying || circlePlaying || rec || recStarting;
   if (!busy && (ctxStale || ctx.state === 'interrupted' || ctx.state === 'closed')){ ctxStale = false; freshCtx(); }
   if (!rec && !recStarting) setSession('playback');
   if (ctx.state !== 'running'){ try { const r = ctx.resume(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
@@ -868,7 +931,7 @@ function saveSlotData(s){
 }
 /* ---------- parts A / B / C (each has its own tracks, loop and render) ---------- */
 const PARTS = ['A', 'B', 'C'];
-const blankPart = () => ({ slots: [newSlot()], R: null, renderDirty: false, A: null, B: null, loopOn: true, locked: false, paused: 0, tune: 'A', lastRec: null, tempoPct: 0, semi: 0 });
+const blankPart = () => ({ slots: [newSlot()], R: null, renderDirty: false, A: null, B: null, loopOn: true, locked: false, paused: 0, tune: 'A', lastRec: null, tempoPct: 0, semi: 0, key: 0 });
 let parts = {};
 let curPart = 'A';
 let playMode = 'part';                 // 'part' | 'seq'
@@ -876,7 +939,7 @@ let sequence = [{ p: 'A', n: 1 }];
 function stashPart(){
   const p = parts[curPart];
   if (!p) return;
-  Object.assign(p, { slots, R, renderDirty, A, B, loopOn, locked, paused, tune, lastRec, tempoPct, semi });
+  Object.assign(p, { slots, R, renderDirty, A, B, loopOn, locked, paused, tune, lastRec, tempoPct, semi, key: origKey });
 }
 function applyPart(k){
   const p = parts[k];
@@ -884,7 +947,7 @@ function applyPart(k){
   slots = p.slots; R = p.R; renderDirty = !!p.renderDirty;
   A = p.A; B = p.B; loopOn = p.loopOn !== false; locked = !!p.locked;
   paused = p.paused || 0; tune = p.tune || 'A'; lastRec = p.lastRec || null;
-  tempoPct = p.tempoPct || 0; semi = p.semi || 0;
+  tempoPct = p.tempoPct || 0; semi = p.semi || 0; origKey = keyVal(p.key);
   shiftId = null; zoomed = false; drag = null; armed = null;
   seamLen = 0;
 }
@@ -895,12 +958,13 @@ const curP = () => Math.pow(2, semi / 12);
 const partT = (k) => 1 + ((parts[k] && parts[k].tempoPct) || 0) / 100;
 const partP = (k) => Math.pow(2, ((parts[k] && parts[k].semi) || 0) / 12);
 const fxVal = (v, dflt, lo, hi) => clamp(Math.round(+(v != null ? v : dflt) || 0), lo, hi);
+const keyVal = (v) => { const k = Math.round(+v); return k >= 0 && k <= 11 ? k : 0; };
 
 const slotMeta = (s) => ({ id: s.id, name: s.name, vol: s.vol, trim: s.trim || 1, offset: s.offset, has: hasContent(s), mute: !!s.mute, solo: !!s.solo });
 function stateObj(){
   stashPart();
   const ps = {};
-  for (const k of PARTS){ const p = parts[k]; ps[k] = { A: p.A, B: p.B, loopOn: p.loopOn !== false, locked: !!p.locked, tempoPct: p.tempoPct || 0, semi: p.semi || 0, slots: p.slots.map(slotMeta) }; }
+  for (const k of PARTS){ const p = parts[k]; ps[k] = { A: p.A, B: p.B, loopOn: p.loopOn !== false, locked: !!p.locked, tempoPct: p.tempoPct || 0, semi: p.semi || 0, key: keyVal(p.key), slots: p.slots.map(slotMeta) }; }
   return { v: 4, nextId, tempoPct, semi, curPart, playMode, sequence: sequence.map((x) => ({ p: x.p, n: x.n })), parts: ps };
 }
 const allSlots = () => { stashPart(); const out = []; for (const k of PARTS) for (const s of parts[k].slots) out.push(s); return out; };
@@ -949,7 +1013,8 @@ function scheduleRender(delay){
 function markAllDirty(){ stashPart(); for (const k of PARTS) parts[k].renderDirty = true; }
 
 // Render one list of tracks at a part's tempo / key (default: the open part). Returns null when aborted.
-async function renderList(list, alive, label, tp, sm){
+// quiet: no progress bar (background work, e.g. the next keys of the 12-keys exercise).
+async function renderList(list, alive, label, tp, sm, quiet){
   if (tp == null) tp = tempoPct;
   if (sm == null) sm = semi;
   const c = getCtx(), sr = c.sampleRate;
@@ -959,7 +1024,8 @@ async function renderList(list, alive, label, tp, sm){
   D = Math.max(D, 0.1);
   const Lout = Math.max(1, Math.round(D * sr / T));
   const neutral = tp === 0 && sm === 0;
-  if (!neutral){ setBusy(0, label); await nextTick(); if (!alive()) return null; }
+  const busy = quiet ? () => {} : setBusy;
+  if (!neutral){ busy(0, label); await nextTick(); if (!alive()) return null; }
   const bufs = {};
   for (const s of list) bufs[s.id] = c.createBuffer(1, Lout, sr);
   if (neutral){
@@ -981,7 +1047,7 @@ async function renderList(list, alive, label, tp, sm){
     }
     const Ly = Math.ceil(D * sr / P);
     for (const f of wsolaGen(Ys, Os, Ly, P / T, sr, outs)){
-      if (performance.now() - tk > 40){ setBusy(f, label); await nextTick(); tk = performance.now(); if (!alive()) return null; }
+      if (performance.now() - tk > 40){ busy(f, label); await nextTick(); tk = performance.now(); if (!alive()) return null; }
     }
   }
   return { T, P, D, sr, bufs, dur: Lout / sr, len: Lout };
@@ -1044,6 +1110,11 @@ const snapOut = (tb) => snapIn(R, slots, tb);
 
 function pos(){
   if (rec && ctx) return Math.max(0, rec.tauPlay + Math.max(0, ctx.currentTime - rec.when - (ctx.outputLatency || 0)) * rec.T);
+  if (circle){
+    if (!circlePlaying || !ctx || !circle.segs.length) return paused;
+    const at = circPlace(circle);
+    return at.sg ? Math.min(circTau(at.sg.e, at.within), timelineDur()) : paused;
+  }
   if (seqPlaying && seq && ctx){
     const cur = seqCurrent();
     if (cur && cur.seg.part === curPart) return cur.tau;
@@ -1186,7 +1257,7 @@ function seamSchedule(){
   });
   srcs = z.items.map((it) => it.nodes[0]);
 }
-const seamUsable = () => playMode === 'part' && A != null && B != null && loopOn;
+const seamUsable = () => playMode === 'part' && A != null && B != null && loopOn && !circle;
 function renderSeam(){
   const el = $('seam');
   $('seamFill').style.width = (seamLen / SEAM_MAX * 100) + '%';
@@ -1244,6 +1315,7 @@ function pause(){
 }
 
 function togglePlay(){
+  if (circle){ if (circlePlaying || circle.waiting) circlePause(); else circleResume(); return; }
   if (playMode === 'seq'){ if (seqPlaying) pauseSeq(); else startSeq(seqPausedG); return; }
   if (playing){ pause(); return; }
   const D = timelineDur();
@@ -1458,6 +1530,383 @@ function restartSeqKeepingPlace(){
 }
 function seqEdited(){ if (seqPlaying) startSeq(seqPosG()); }
 
+/* ---------- 12 keys: the open part's loop round the circle of fifths, each key as close to the original as possible ----------
+   Step i = place on the circle (0 = the recording's key, +1 = a fifth up = "w prawo", −1 = a fourth up = "w lewo").
+   Shift = 7·i semitones folded into −6…+5 (the tritone always goes down). Only the loop window (with a margin)
+   is rendered for each key, in the background, nearest keys first. Every key is one native loop (seamless
+   repeats, exactly like the normal loop); a key change is a 4 ms crossfade at the end of a pass. */
+const KEY_NAMES = ['C', 'Des', 'D', 'Es', 'E', 'F', 'Fis', 'G', 'As', 'A', 'B', 'H'];
+const KEY_PICK = ['C', 'Des', 'D', 'Es', 'E', 'F', 'Fis/Ges', 'G', 'As', 'A', 'B', 'H'];
+const CIRC_SAFE = 0.1, CIRC_HORIZON = 0.8, CIRC_X = 0.004, CIRC_MARGIN = 0.3, CIRC_BUDGET = 120e6;
+let circDir = 1, circN = 0;           // circN 0 = ∞: the key changes only on "Następna"
+try {
+  if (localStorage.getItem('looper.circleDir') === '-1') circDir = -1;
+  const n = parseInt(localStorage.getItem('looper.circleN'), 10);
+  if (n >= 0 && n <= 32) circN = n;
+} catch (e) {}
+let circle = null, circlePlaying = false;
+
+const circPos = (i) => ((i % 12) + 12) % 12;
+function circSemis(i){ const s = (7 * circPos(i)) % 12; return s >= 6 ? s - 12 : s; }
+function keyName(pc, dir){ pc = circPos(pc); return pc === 6 ? (dir < 0 ? 'Ges' : 'Fis') : KEY_NAMES[pc]; }
+const circName = (i) => keyName(origKey + 7 * circPos(i), circDir);
+function shiftLabel(s){
+  if (!s) return 'oryginał';
+  const a = Math.abs(s);
+  return a + ' ' + (a === 1 ? 'półton' : a <= 4 ? 'półtony' : 'półtonów') + (s > 0 ? ' w górę' : ' w dół');
+}
+const circTau = (e, within) => e.wa + (e.a + within) * e.T;
+function circWindow(){
+  const D = timelineDur();
+  if (loopActive()) return { wa: Math.max(0, A - CIRC_MARGIN), wb: Math.min(D, B + CIRC_MARGIN), loop: true };
+  return { wa: 0, wb: D, loop: false };
+}
+function circSig(){ return JSON.stringify([loopActive() ? [A, B] : null, tempoPct, content().map((s) => [s.id, s.offset, s.dur, s.name])]); }
+
+// Render the window of the open part in key i (tempo of the part). Returns { R, a, b, len, wa, T } or null.
+async function circRenderWin(win, i, quiet, alive){
+  const sr = SR(), list = [];
+  for (const s of content()){
+    const i0 = Math.max(0, Math.round((win.wa - s.offset) * sr));
+    const i1 = Math.min(s.raw.length, Math.round((win.wb - s.offset) * sr));
+    if (i1 - i0 < 256) continue;
+    list.push({ id: s.id, raw: s.raw.subarray(i0, i1), offset: Math.max(0, s.offset + i0 / sr - win.wa), dur: (i1 - i0) / sr });
+  }
+  if (!list.length) return null;
+  const r = await renderList(list, alive, 'Przygotowuję ' + circName(i) + '…', tempoPct, circSemis(i), quiet);
+  if (!r || !alive()) return null;
+  let a = 0, b = r.dur;
+  if (win.loop){
+    a = snapIn(r, slots, (A - win.wa) / r.T);
+    b = Math.min(snapIn(r, slots, (B - win.wa) / r.T), r.dur);
+  }
+  let ia = Math.round(a * r.sr), ib = Math.round(b * r.sr);       // whole samples: no drift over many repeats
+  if (ib - ia < Math.round(0.02 * r.sr)){ ia = 0; ib = r.len; }
+  return { R: r, a: ia / r.sr, b: ib / r.sr, len: (ib - ia) / r.sr, wa: win.wa, T: r.T, bytes: r.len * 4 * list.length };
+}
+async function circEnsure(cs, i, quiet){
+  const p = circPos(i);
+  for (;;){
+    if (circle !== cs) return null;
+    if (cs.cache[p]) return cs.cache[p];
+    if (cs.busyKey === p){ await new Promise((r) => setTimeout(r, 30)); continue; }
+    const gen = cs.gen;
+    cs.busyKey = p;
+    let e = null;
+    try { e = await circRenderWin(cs.win, i, quiet, () => circle === cs && cs.gen === gen); }
+    finally { if (cs.busyKey === p) cs.busyKey = null; if (!quiet) setBusy(null); }
+    if (e && circle === cs && cs.gen === gen){ cs.cache[p] = e; return e; }
+    if (circle !== cs || cs.gen === gen) return null;
+  }
+}
+// Keys wanted soon, most urgent first: the requested one, the current one, then onwards in the chosen direction.
+function circOrder(cs){
+  const out = [], seen = new Set();
+  const add = (i) => { const p = circPos(i); if (!seen.has(p)){ seen.add(p); out.push(p); } };
+  if (cs.req != null) add(cs.req);
+  add(cs.step); add(cs.step + circDir); add(cs.step + 2 * circDir); add(cs.step - circDir);
+  for (let k = 3; k < 12; k++) add(cs.step + k * circDir);
+  return out;
+}
+async function circFill(cs){
+  if (!cs || cs.filling) return;
+  cs.filling = true;
+  try {
+    while (circle === cs){
+      const gen = cs.gen;
+      const any = Object.values(cs.cache)[0];
+      const max = any ? clamp(Math.floor(CIRC_BUDGET / Math.max(1, any.bytes)), 3, 12) : 12;
+      const want = circOrder(cs).slice(0, max);
+      for (const k of Object.keys(cs.cache)) if (!want.includes(+k)) delete cs.cache[k];
+      const miss = want.find((p) => !cs.cache[p]);
+      if (miss == null) break;
+      let e = null;
+      try { e = await circEnsure(cs, miss, true); }
+      catch (err) { if (circle === cs) say('Brakuje pamięci na kolejne tonacje. Spróbuj krótszej pętli.', true); break; }
+      if (!e && circle === cs && cs.gen === gen) break;
+    }
+  } finally { cs.filling = false; }
+  if (circle === cs) circleUI();
+}
+
+function circGain(cs, s){
+  let gn = cs.gains[s.id];
+  if (!gn){ gn = ctx.createGain(); gn.gain.value = effGain(s); gn.connect(getMaster()); cs.gains[s.id] = gn; }
+  return gn;
+}
+function circSegStart(cs, step, e, when, within, rep, fade){
+  const c = ctx, nodes = [];
+  for (const s of slots){
+    if (!hasContent(s) || !e.R.bufs[s.id]) continue;
+    const src = c.createBufferSource();
+    src.buffer = e.R.bufs[s.id]; src.loop = true; src.loopStart = e.a; src.loopEnd = e.b;
+    const env = c.createGain();
+    env.gain.setValueAtTime(0, when); env.gain.linearRampToValueAtTime(1, when + fade);
+    src.connect(env); env.connect(circGain(cs, s));
+    src.start(when, e.a + within);
+    nodes.push({ src, env });
+  }
+  const sg = { step, e, start: when, t0: when - within, rep0: rep, end: null, nodes };
+  cs.segs.push(sg);
+  cs.step = step;
+  return sg;
+}
+// Change of key at time w (the end of a pass): the old key fades out while the new one fades in.
+function circSwitch(cs, cur, target, e, w){
+  for (const nd of cur.nodes){
+    try { nd.env.gain.setValueAtTime(1, w); nd.env.gain.linearRampToValueAtTime(0, w + CIRC_X); nd.src.stop(w + CIRC_X + 0.01); } catch (err) {}
+  }
+  cur.end = w + CIRC_X;
+  circSegStart(cs, target, e, w, 0, 0, CIRC_X);
+}
+function circStopNodes(cs){
+  clearInterval(cs.timer); cs.timer = 0;
+  if (ctx){
+    const n = ctx.currentTime;
+    for (const sg of cs.segs) for (const nd of sg.nodes){
+      try { nd.env.gain.cancelScheduledValues(n); nd.env.gain.setValueAtTime(nd.env.gain.value, n); nd.env.gain.linearRampToValueAtTime(0, n + 0.008); } catch (e) {}
+      try { nd.src.stop(n + 0.012); } catch (e) {}
+    }
+    const gs = cs.gains;
+    setTimeout(() => Object.values(gs).forEach((gn) => { try { gn.disconnect(); } catch (e) {} }), 300);
+  }
+  cs.segs = []; cs.gains = {};
+}
+function circAudible(cs, t){
+  let sg = cs.segs[0] || null;
+  for (const x of cs.segs) if (x.start <= t + 1e-6) sg = x;
+  return sg;
+}
+// What is heard now: key (step), place inside the loop (within, seconds of listening) and pass number.
+function circPlace(cs){
+  const t = ctx ? ctx.currentTime - (ctx.outputLatency || 0) : 0;
+  const sg = circAudible(cs, t);
+  if (!sg) return { step: cs.step, within: cs.within, rep: cs.rep, sg: null };
+  const x = Math.max(0, t - sg.t0), k = Math.floor(x / sg.e.len);
+  return { step: sg.step, within: x - k * sg.e.len, rep: sg.rep0 + k, sg };
+}
+function circTick(cs){
+  if (circle !== cs || !ctx) return;
+  // the loop, tempo or tracks changed: prepare the keys again (after the change settles)
+  const sig = circSig();
+  if (sig !== cs.sig){
+    if (sig !== cs.sigSeen){ cs.sigSeen = sig; cs.sigAt = performance.now(); }
+    else if (performance.now() - cs.sigAt > 300){ circRebuild(cs); return; }
+  }
+  const now = ctx.currentTime;
+  const cur = cs.segs[cs.segs.length - 1];
+  if (cur && cur.end == null){
+    const target = cs.req != null ? cs.req : (circN > 0 ? cur.step + circDir : null);
+    if (target != null){
+      let want = now + CIRC_SAFE;
+      if (cs.req == null) want = Math.max(want, cur.t0 + (circN - cur.rep0) * cur.e.len);
+      want = cur.t0 + Math.ceil((want - cur.t0) / cur.e.len - 1e-6) * cur.e.len;
+      if (want - now <= CIRC_HORIZON){
+        const e = cs.cache[circPos(target)];
+        if (e){ circSwitch(cs, cur, target, e, want); cs.req = null; cs.waitKey = null; circFill(cs); }
+        else if (cs.waitKey !== circPos(target)){ cs.waitKey = circPos(target); circFill(cs); }
+      }
+    }
+  }
+  const old = now - 1;
+  cs.segs = cs.segs.filter((sg) => {
+    if (sg.end != null && sg.end < old){ sg.nodes.forEach((nd) => { try { nd.src.disconnect(); nd.env.disconnect(); } catch (e) {} }); return false; }
+    return true;
+  });
+}
+async function circlePlayFrom(cs, step, within, rep){
+  const tok = {};
+  cs.startTok = tok;
+  cs.step = step; cs.within = within; cs.rep = rep;
+  cs.waiting = true; circleUI();
+  let e = null;
+  try { e = await circEnsure(cs, step, false); }
+  catch (err) { cs.waiting = false; if (circle === cs){ say('Brakuje pamięci na takie przeliczenie. Spróbuj krótszej pętli.', true); circleEnd(); } return; }
+  cs.waiting = false;
+  if (circle !== cs || cs.startTok !== tok){ circleUI(); return; }
+  if (!e){ circleEnd(); say('Najpierw wczytaj albo nagraj ślad.'); return; }
+  const c = getCtx();
+  if (c.state !== 'running'){ try { await c.resume(); } catch (err) {} }
+  if (circle !== cs || cs.startTok !== tok) return;
+  circStopNodes(cs);
+  within = clamp(within, 0, Math.max(0, e.len - 0.01));
+  const when = c.currentTime + 0.06;
+  const sg = circSegStart(cs, step, e, when, within, rep, 0.006);
+  cs.timer = setInterval(() => circTick(cs), 60);
+  circlePlaying = true;
+  keepAwake(true);
+  ui(); kick();
+  circFill(cs);
+  watchClock(() => {
+    if (circle !== cs || !circlePlaying || cs.segs[0] !== sg) return;
+    const at = circPlace(cs);
+    circStopNodes(cs); circlePlaying = false;
+    freshCtx();
+    if (ctx.state === 'running') circlePlayFrom(cs, at.step, at.within, at.rep);
+    else { cs.step = at.step; cs.within = at.within; cs.rep = at.rep; ui(); say('Dźwięk się zawiesił po powrocie do aplikacji. Stuknij ▶ jeszcze raz.', true); }
+  });
+}
+function circInvalidate(cs){
+  cs.gen++; cs.cache = {}; cs.win = circWindow(); cs.sig = circSig(); cs.sigSeen = null; cs.waitKey = null;
+}
+function circRebuild(cs){
+  const at = circPlace(cs);
+  circStopNodes(cs); circlePlaying = false;
+  circInvalidate(cs);
+  circlePlayFrom(cs, at.step, 0, at.rep);
+}
+
+function circleStart(){
+  if (rec || recStarting) return;
+  if (!content().length){ say('Najpierw wczytaj albo nagraj ślad.'); return; }
+  if (playMode === 'seq') setPlayMode('part');
+  if (playing) pause();
+  if (circle) circleEnd(true);
+  seamLen = 0;
+  circle = { gen: 0, cache: {}, win: circWindow(), sig: circSig(), sigSeen: null, sigAt: 0, step: 0, req: null, within: 0, rep: 0,
+             segs: [], gains: {}, timer: 0, filling: false, busyKey: null, waitKey: null, waiting: false, startTok: null };
+  paused = loopActive() ? A : 0;
+  updateFx(true);
+  ui();
+  try { $('circBar').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+  circlePlayFrom(circle, 0, 0, 0);
+}
+function circleEnd(quiet){
+  const cs = circle;
+  if (!cs) return;
+  circStopNodes(cs);
+  cs.gen++; cs.startTok = null;
+  circle = null; circlePlaying = false;
+  paused = loopActive() ? A : clamp(paused, 0, timelineDur());
+  keepAwake(false);
+  updateFx(true);
+  if (!quiet) ui();
+}
+function circlePause(){
+  const cs = circle;
+  if (!cs) return;
+  cs.startTok = null;
+  if (circlePlaying){
+    paused = pos();
+    const at = circPlace(cs);
+    const latest = cs.segs[cs.segs.length - 1];
+    if (latest && at.sg && latest !== at.sg && cs.req == null) cs.req = latest.step;   // a change already on its way: keep it
+    cs.step = at.step; cs.within = at.within; cs.rep = at.rep;
+  }
+  circStopNodes(cs);
+  circlePlaying = false; cs.waiting = false;
+  keepAwake(false);
+  setBusy(null);
+  ui();
+}
+function circleResume(){
+  const cs = circle;
+  if (!cs || circlePlaying || cs.waiting) return;
+  if (circSig() !== cs.sig){ circInvalidate(cs); cs.within = 0; }
+  circlePlayFrom(cs, cs.step, cs.within, cs.rep);
+}
+// Następna (+1) / Poprzednia (−1): while playing, at the end of the current pass; on pause, straight away.
+function circleMove(d){
+  const cs = circle;
+  if (!cs) return;
+  if (circlePlaying){
+    const base = cs.req != null ? cs.req : cs.step;
+    cs.req = base + d * circDir;
+    if (cs.req === cs.step) cs.req = null;
+    circTick(cs);
+  } else {
+    if (cs.waiting) return;
+    cs.step = (cs.req != null ? cs.req : cs.step) + d * circDir;
+    cs.req = null; cs.within = 0; cs.rep = 0;
+    paused = loopActive() ? A : 0;
+    ui();
+  }
+  circFill(cs);
+  circleUI();
+}
+function circleRestart(){
+  const cs = circle;
+  if (!cs) return;
+  cs.req = null;
+  if (circlePlaying || cs.waiting){ circStopNodes(cs); circlePlaying = false; circlePlayFrom(cs, 0, 0, 0); }
+  else { cs.step = 0; cs.within = 0; cs.rep = 0; paused = loopActive() ? A : 0; circFill(cs); ui(); }
+}
+// Jump inside the loop (−10/−5/+5/+10, tap on the waveform): same key, same pass count.
+function circleSeek(tau){
+  const cs = circle;
+  if (!cs || cs.waiting) return;
+  const at = circlePlaying ? circPlace(cs) : { step: cs.step, within: cs.within, rep: cs.rep, sg: null };
+  const e = (at.sg && at.sg.e) || cs.cache[circPos(at.step)];
+  const T = e ? e.T : curT();
+  const start = e ? circTau(e, 0) : (loopActive() ? A : 0);
+  const len = e ? e.len : Math.max(0.05, (loopActive() ? B - A : timelineDur()) / T);
+  let w = (tau - start) / T;
+  w = ((w % len) + len) % len;
+  if (circlePlaying){ circStopNodes(cs); circlePlaying = false; circlePlayFrom(cs, at.step, w, at.rep); }
+  else { cs.within = w; paused = start + w * T; ui(); }
+}
+
+const setTxt = (id, t) => { const el = $(id); if (el.textContent !== t) el.textContent = t; };
+function circleUI(){
+  const cs = circle;
+  $('circBar').hidden = !cs;
+  $('fxCard').classList.toggle('circ-on', !!cs);
+  setTxt('circStart', cs ? 'Zakończ ćwiczenie' : 'Ćwicz w 12 tonacjach');
+  $('circStart').classList.toggle('accent', !cs);
+  if (!cs){ setTxt('circInfo', 'po kole kwintowym'); return; }
+  const at = circlePlaying ? circPlace(cs) : { step: cs.step, rep: cs.rep };
+  const step = at.step;
+  const latest = cs.segs.length ? cs.segs[cs.segs.length - 1].step : cs.step;
+  let next = step + circDir, pending = false;
+  if (cs.req != null){ next = cs.req; pending = true; }
+  else if (circlePlaying && latest !== step){ next = latest; pending = true; }
+  setTxt('circNow', circName(step));
+  setTxt('circShift', shiftLabel(circSemis(step)));
+  setTxt('circNext', circName(next));
+  setTxt('circNextLbl', pending ? 'za chwilę' : 'następna');
+  $('circNextBox').classList.toggle('pending', pending);
+  setTxt('circDirTxt', circDir > 0 ? 'w prawo' : 'w lewo');
+  setTxt('circCount', (circPos(step * circDir) + 1) + '/12');
+  setTxt('circInfo', 'trwa · ' + circName(step));
+  let rep;
+  if (cs.waiting) rep = 'Przygotowuję ' + circName(step) + '…';
+  else if (circlePlaying && cs.waitKey != null && pending) rep = 'Przygotowuję ' + circName(next) + '…';
+  else if (circN > 0) rep = 'Powtórzenie ' + Math.min(at.rep + 1, circN) + ' z ' + circN;
+  else rep = 'Powtórzenie ' + (at.rep + 1) + (pending ? '' : ' · tonację zmienia Następna ›');
+  setTxt('circRep', rep);
+}
+function circSettingsUI(){
+  document.querySelectorAll('[data-cdir]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.cdir === circDir)));
+  const hint = (d) => [0, 1, 2, 3].map((k) => keyName(origKey + 7 * k * d, d)).join(' ') + '…';
+  setTxt('circHintR', hint(1)); setTxt('circHintL', hint(-1));
+  $('circN').value = String(circN);
+  $('circKey').value = String(origKey);
+}
+$('circN').innerHTML = '<option value="0">∞</option>' +
+  Array.from({ length: 32 }, (_, i) => '<option value="' + (i + 1) + '">' + (i + 1) + (i === 0 ? ' raz' : ' razy') + '</option>').join('');
+$('circKey').innerHTML = KEY_PICK.map((k, i) => '<option value="' + i + '">' + k + '</option>').join('');
+$('circN').addEventListener('change', () => {
+  circN = clamp(parseInt($('circN').value, 10) || 0, 0, 32);
+  try { localStorage.setItem('looper.circleN', String(circN)); } catch (e) {}
+  circleUI();
+});
+$('circKey').addEventListener('change', () => {
+  origKey = keyVal($('circKey').value);
+  stashPart(); scheduleSave();
+  circSettingsUI(); circleUI();
+});
+document.querySelectorAll('[data-cdir]').forEach((b) => b.addEventListener('click', () => {
+  circDir = +b.dataset.cdir < 0 ? -1 : 1;
+  try { localStorage.setItem('looper.circleDir', String(circDir)); } catch (e) {}
+  circSettingsUI();
+  if (circle){ circle.req = null; circFill(circle); }
+  circleUI();
+}));
+$('circStart').addEventListener('click', () => { if (circle) circleEnd(); else circleStart(); });
+$('circEnd').addEventListener('click', () => circleEnd());
+$('circFwd').addEventListener('click', () => circleMove(1));
+$('circPrev').addEventListener('click', () => circleMove(-1));
+
 /* ---------- loop points ---------- */
 function clampMarks(){
   const D = timelineDur();
@@ -1538,11 +1987,13 @@ function clearLoop(){
 }
 
 function toStart(){
+  if (circle){ circleRestart(); return; }
   if (playMode === 'seq'){ startSeq(0); return; }
   if (!content().length){ say('Najpierw wczytaj albo nagraj ślad.'); return; }
   startAt(A != null && B != null ? A : 0);
 }
 function skip(d){
+  if (circle){ circleSeek(pos() + d); return; }
   if (playMode === 'seq'){
     if (seqPlaying) startSeq(seqPosG() + d);
     else {
@@ -1578,14 +2029,15 @@ function toggleLock(){
 /* ---------- tempo, key, volume, offset ---------- */
 function setTempo(v){ tempoPct = clamp(Math.round(v), -50, 50); $('tempo').value = tempoPct; updateFx(); }
 function setSemi(v){ semi = clamp(Math.round(v), -7, 7); $('semi').value = semi; updateFx(); }
-function syncFx(){ $('tempo').value = tempoPct; $('semi').value = semi; updateFx(true); }
+function syncFx(){ $('tempo').value = tempoPct; $('semi').value = semi; circSettingsUI(); updateFx(true); }
 function updateFx(noSave){
   $('fxPart').textContent = curPart;
   $('tempoV').textContent = tempoPct === 0 ? 'bez zmian' : signed(tempoPct, 0) + '%';
   $('semiV').textContent = semiLabel(semi);
   const bits = [];
+  if (circle) bits.push('12 tonacji');
   if (tempoPct) bits.push('tempo ' + signed(tempoPct, 0) + '%');
-  if (semi) bits.push(semiLabel(semi));
+  if (semi && !circle) bits.push(semiLabel(semi));
   const sum = $('fxSummary');
   sum.textContent = bits.length ? bits.join(' · ') : 'bez zmian';
   sum.classList.toggle('changed', bits.length > 0);
@@ -1630,7 +2082,7 @@ function applyGains(){
   if (!ctx) return;
   const n = ctx.currentTime;
   for (const s of slots){
-    const list = [gains[s.id], seq && seq.gains[curPart + ':' + s.id]];
+    const list = [gains[s.id], seq && seq.gains[curPart + ':' + s.id], circle && circle.gains[s.id]];
     for (const gn of list){
       if (!gn) continue;
       try { gn.gain.cancelScheduledValues(n); gn.gain.setTargetAtTime(effGain(s), n, 0.015); } catch (e) {}
@@ -2161,7 +2613,8 @@ function kick(){
         updateSeqChips(cur);
       }
     }
-    if (playing || rec || seqPlaying) raf = requestAnimationFrame(tick);
+    if (circlePlaying) circleUI();
+    if (playing || rec || seqPlaying || circlePlaying) raf = requestAnimationFrame(tick);
   };
   raf = requestAnimationFrame(tick);
 }
@@ -2199,9 +2652,12 @@ function ui(){
   lk.setAttribute('aria-pressed', String(locked));
   lk.setAttribute('aria-label', locked ? 'Odblokuj pętlę' : 'Zablokuj pętlę');
   const pb = $('play');
-  const isOn = playing || seqPlaying;
-  pb.innerHTML = isOn ? ICON_PAUSE : ICON_PLAY;
-  pb.setAttribute('aria-label', isOn ? 'Pauza' : (playMode === 'seq' ? 'Odtwarzaj sekwencję' : 'Odtwarzaj'));
+  const isOn = playing || seqPlaying || circlePlaying || !!(circle && circle.waiting);
+  const icon = isOn ? 'pause' : 'play';
+  if (pb.dataset.icon !== icon){ pb.innerHTML = isOn ? ICON_PAUSE : ICON_PLAY; pb.dataset.icon = icon; }
+  pb.setAttribute('aria-label', isOn ? 'Pauza' : (circle ? 'Odtwarzaj 12 tonacji' : playMode === 'seq' ? 'Odtwarzaj sekwencję' : 'Odtwarzaj'));
+  ['semi', 'semiMinus', 'semiPlus', 'semiZero'].forEach((id) => { $(id).disabled = !!circle; });
+  circleUI();
   const hasLoop = A != null && B != null;
   const lb = $('loop');
   lb.disabled = !hasLoop || locked;
@@ -2233,6 +2689,7 @@ try { seqCollapsed = localStorage.getItem('looper.seqCollapsed') === '1'; } catc
 function switchPart(k, opts){
   opts = opts || {};
   if (k === curPart || rec || recStarting || !parts[k]) return;
+  if (circle) circleEnd(true);
   if (playing) pause();
   stashPart();
   const dir = PARTS.indexOf(k) > PARTS.indexOf(curPart) ? 1 : -1;
@@ -2293,6 +2750,7 @@ function clearSeqChips(){ document.querySelectorAll('#seqStrip .step.playing').f
 
 function setPlayMode(m){
   if (m === playMode) return;
+  if (circle && m === 'seq') circleEnd(true);
   if (seqPlaying) pauseSeq();
   if (playing) pause();
   playMode = m;
@@ -2405,6 +2863,7 @@ function openCopy(){
   renderCopyRow();
 }
 function copyPart(from, to){
+  if (circle) circleEnd(true);
   if (seqPlaying) pauseSeq();
   if (playing) pause();
   stashPart();
@@ -2415,7 +2874,7 @@ function copyPart(from, to){
   dst.slots = fresh;
   dst.A = src.A; dst.B = src.B; dst.loopOn = src.loopOn !== false; dst.locked = !!src.locked;
   dst.paused = src.A != null ? src.A : 0; dst.tune = 'A'; dst.lastRec = null;
-  dst.tempoPct = src.tempoPct || 0; dst.semi = src.semi || 0;
+  dst.tempoPct = src.tempoPct || 0; dst.semi = src.semi || 0; dst.key = keyVal(src.key);
   if (src.R){
     const bufs = {};
     for (const k of Object.keys(src.R.bufs)) if (map[k] != null) bufs[map[k]] = src.R.bufs[k];
@@ -2640,6 +3099,7 @@ $('menuBtn').addEventListener('click', renderBackupLast);
 
 /* ---------- sessions ---------- */
 function resetRuntime(){
+  if (circle) circleEnd(true);
   if (playing) pause();
   if (seqPlaying || seq){ stopSeqNodes(); seqPlaying = false; }
   seqPausedG = 0; seqFollow = null; pickIdx = -1;
@@ -2707,6 +3167,7 @@ async function loadSession(sid){
     }
     p.tempoPct = fxVal(ps && ps.tempoPct, st.tempoPct, -50, 50);
     p.semi = fxVal(ps && ps.semi, st.semi, -7, 7);
+    p.key = keyVal(ps && ps.key);
     parts[k] = p;
   }
   if (Array.isArray(st.sequence) && st.sequence.length) sequence = st.sequence.map((x) => ({ p: PARTS.includes(x.p) ? x.p : 'A', n: clamp((x.n | 0) || 1, 1, 32) }));
@@ -2868,7 +3329,7 @@ function exportSession(){
   const payloads = [];
   for (const k of PARTS){
     const p = parts[k];
-    const pm = { A: p.A, B: p.B, loopOn: p.loopOn !== false, locked: !!p.locked, tempoPct: p.tempoPct || 0, semi: p.semi || 0, tracks: [] };
+    const pm = { A: p.A, B: p.B, loopOn: p.loopOn !== false, locked: !!p.locked, tempoPct: p.tempoPct || 0, semi: p.semi || 0, key: keyVal(p.key), tracks: [] };
     for (const sl of p.slots){
       if (!hasContent(sl)){ pm.tracks.push({ empty: true, vol: sl.vol }); continue; }
       const src = slotSrc(sl);
@@ -2907,7 +3368,7 @@ async function sessionFileFromDB(sid){
     const p = psrc[k];
     if (!p) continue;
     const pm = { A: p.A != null ? p.A : null, B: p.B != null ? p.B : null, loopOn: p.loopOn !== false, locked: !!p.locked,
-                 tempoPct: fxVal(p.tempoPct, st.tempoPct, -50, 50), semi: fxVal(p.semi, st.semi, -7, 7), tracks: [] };
+                 tempoPct: fxVal(p.tempoPct, st.tempoPct, -50, 50), semi: fxVal(p.semi, st.semi, -7, 7), key: keyVal(p.key), tracks: [] };
     for (const sl of (p.slots || [])){
       const src = sl.has ? await DB.get(dKey(sid, sl.id)).catch(() => null) : null;
       if (!src || !src.data){ pm.tracks.push({ empty: true, vol: sl.vol != null ? sl.vol : 1 }); continue; }
@@ -2940,7 +3401,7 @@ async function importSessionFile(file){
     for (const k of PARTS){
       const pm = srcParts[k];
       const ps = { A: null, B: null, loopOn: true, locked: false, slots: [],
-                   tempoPct: fxVal(pm && pm.tempoPct, meta.tempoPct, -50, 50), semi: fxVal(pm && pm.semi, meta.semi, -7, 7) };
+                   tempoPct: fxVal(pm && pm.tempoPct, meta.tempoPct, -50, 50), semi: fxVal(pm && pm.semi, meta.semi, -7, 7), key: keyVal(pm && pm.key) };
       if (pm){
         ps.A = pm.A != null ? pm.A : null; ps.B = pm.B != null ? pm.B : null; ps.loopOn = pm.loopOn !== false; ps.locked = !!pm.locked;
         for (const t of (pm.tracks || [])){
@@ -3023,6 +3484,7 @@ function latencyEstimate(stream){
 async function startRecording(id){
   const target = slotById(id);
   if (!target) return;
+  if (circle) circleEnd();
   if (seqPlaying) pauseSeq();
   const others = content().filter((s) => s.id !== id);
   const free = others.length === 0;
@@ -3185,6 +3647,7 @@ function bounceUI(state){
   $('bounceAll').disabled = !R || !content().length;
   $('bounceLoop').disabled = !R || !loopActive();
   $('bounceSeq').disabled = !sequence.length;
+  $('bounceCircle').disabled = !R || !content().length;
   $('bounceTitle').textContent = state === 'busy' ? 'Zgrywam do MP3…' : state === 'done' ? 'Gotowe: ' + bounceName : 'Co zgrać do MP3?';
 }
 function openBounce(){
@@ -3193,7 +3656,9 @@ function openBounce(){
   if (content().length && (!R || renderDirty)){ say('Chwila, przeliczam ślady… Spróbuj za moment.'); return; }
   bounceUI('choose');
 }
+let bounceRun = 0;
 function cancelBounce(){
+  bounceRun++;
   if (bounceWorker){ bounceWorker.terminate(); bounceWorker = null; }
   bounceBlob = null; bounceUI('closed');
 }
@@ -3267,12 +3732,90 @@ async function renderSeqMix(){
   });
   return new Float32Array(rendered.getChannelData(0));
 }
+/* One full round of the circle of fifths: every key as many times as set (∞ → 2), keys joined with a 4 ms crossfade,
+   each key through the same gains and limiter as playback. */
+async function renderCircleMix(alive, prog){
+  const n = circN > 0 ? circN : 2, d = circDir;
+  const win = circWindow(), sr = SR();
+  const live = circle && circle.sig === circSig() ? circle : null;
+  const est = 12 * n * (win.loop ? B - A : timelineDur()) / curT();
+  if (est > 20 * 60) throw new Error('ćwiczenie trwałoby ponad 20 minut');
+  const X = Math.round(CIRC_X * sr), chunks = [];
+  const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  for (let k = 0; k < 12; k++){
+    prog(k);
+    const i = k * d;
+    const e = (live && live.cache[circPos(i)]) || await circRenderWin(win, i, true, alive);
+    if (!alive()) return null;
+    if (!e) throw new Error('brak nagrań w tej części');
+    const L = Math.round(e.len * sr) * n, N = L + X;
+    const ia = Math.round(e.a * sr), per = Math.round(e.len * sr);
+    let out = null;
+    if (OAC){
+      try {
+        const oc = new OAC(1, N, sr);
+        const lim = setupLimiter(oc.createDynamicsCompressor());
+        lim.connect(oc.destination);
+        for (const s of slots){
+          const v = effGain(s);
+          if (!v || !hasContent(s) || !e.R.bufs[s.id]) continue;
+          const src = oc.createBufferSource();
+          src.buffer = e.R.bufs[s.id]; src.loop = true; src.loopStart = e.a; src.loopEnd = e.b;
+          const gn = oc.createGain(); gn.gain.value = v;
+          src.connect(gn); gn.connect(lim);
+          src.start(0, e.a);
+        }
+        const rendered = await new Promise((res, rej) => {
+          oc.oncomplete = (ev) => res(ev.renderedBuffer);
+          const p = oc.startRendering();
+          if (p && p.then) p.then(res, rej);
+        });
+        out = new Float32Array(rendered.getChannelData(0));
+      } catch (err) { out = null; }
+    }
+    if (!out){
+      out = new Float32Array(N);
+      for (const s of slots){
+        const v = effGain(s);
+        if (!v || !hasContent(s) || !e.R.bufs[s.id]) continue;
+        const dd = e.R.bufs[s.id].getChannelData(0);
+        for (let j = 0; j < N; j++) out[j] += dd[ia + (j % per)] * v;
+      }
+    }
+    chunks.push({ out, L });
+    if (!alive()) return null;
+  }
+  let total = X;
+  for (const c of chunks) total += c.L;
+  const mix = new Float32Array(total);
+  let at = 0;
+  chunks.forEach((c, k) => {
+    const o = c.out;
+    for (let j = 0; j < o.length && at + j < total; j++){
+      let w = 1;
+      if (k > 0 && j < X) w = j / X;                 // fade in over the tail of the previous key
+      else if (j >= c.L) w = 1 - (j - c.L) / X;      // own tail fades out
+      mix[at + j] += o[j] * w;
+    }
+    at += c.L;
+  });
+  return mix;
+}
 async function doBounce(kind){
   const onlyLoop = kind === 'loop';
   let out, sr;
+  const run = ++bounceRun;
   bounceUI('busy');
   $('bounceBar').style.width = '0%'; $('bounceTxt').textContent = '0%';
-  if (kind === 'seq'){
+  if (kind === 'circle'){
+    const alive = () => bounceRun === run;
+    try {
+      out = await renderCircleMix(alive, (k) => { if (!alive()) return; $('bounceBar').style.width = Math.round(k / 12 * 100) + '%'; $('bounceTxt').textContent = 'Tonacje ' + (k + 1) + '/12'; });
+    } catch (e) { if (alive()){ bounceUI('closed'); say('Nie udało się zgrać 12 tonacji: ' + (e && e.message ? e.message : e) + '.', true); } return; }
+    if (!out || !alive()) return;
+    sr = SR();
+    $('bounceBar').style.width = '0%'; $('bounceTxt').textContent = '0%';
+  } else if (kind === 'seq'){
     try { out = await renderSeqMix(); }
     catch (e) { bounceUI('closed'); say('Nie udało się zgrać sekwencji: ' + (e && e.message ? e.message : e) + '.', true); return; }
     if (!out){ bounceUI('closed'); return; }
@@ -3290,9 +3833,10 @@ async function doBounce(kind){
   const sm = sessMeta(curSid);
   const nameParts = [sm ? sm.name : 'Looper ' + hhmm()];
   if (kind === 'seq') nameParts.push('sekwencja');
+  else if (kind === 'circle') nameParts.push('część ' + curPart + ' 12 tonacji ' + (circDir > 0 ? 'w prawo' : 'w lewo'));
   else nameParts.push('część ' + curPart + (onlyLoop && loopActive() ? ' pętla' : ''));
   if (kind !== 'seq' && tempoPct) nameParts.push('tempo ' + (tempoPct > 0 ? '+' : '') + tempoPct + '%');
-  if (kind !== 'seq' && semi) nameParts.push((semi > 0 ? '+' : '') + semi + ' pt');
+  if (kind !== 'seq' && kind !== 'circle' && semi) nameParts.push((semi > 0 ? '+' : '') + semi + ' pt');
   bounceName = safeName(nameParts.join(' ')) + '.mp3';
   let worker;
   try { worker = new Worker('mp3-worker.js'); } catch (e) { say('Ta przeglądarka nie pozwala tu zgrać MP3.', true); bounceUI('closed'); return; }
@@ -3366,7 +3910,8 @@ function endDrag(cancel){
   if (d.mode === 'shift'){ const s = slotById(d.id); if (s) setOffset(s.id, s.offset, 0); return; }
   if (d.mode === 'pending'){
     if (cancel) return;
-    if (playing) startAt(d.t0); else { paused = d.t0; ui(); }
+    if (circle) circleSeek(d.t0);
+    else if (playing) startAt(d.t0); else { paused = d.t0; ui(); }
     return;
   }
   if (d.mode === 'select'){
@@ -3405,6 +3950,7 @@ $('bounce').addEventListener('click', openBounce);
 $('bounceAll').addEventListener('click', () => doBounce('part'));
 $('bounceLoop').addEventListener('click', () => doBounce('loop'));
 $('bounceSeq').addEventListener('click', () => doBounce('seq'));
+$('bounceCircle').addEventListener('click', () => doBounce('circle'));
 $('bounceCancel').addEventListener('click', cancelBounce);
 $('bounceClose').addEventListener('click', cancelBounce);
 $('bounceShare').addEventListener('click', () => { if (bounceBlob) shareBlob(bounceBlob, bounceName, 'audio/mpeg'); });
@@ -3550,6 +4096,7 @@ document.addEventListener('visibilitychange', () => {
   }
   hiddenAt = Date.now();
   if (rec) stopRecording();
+  else if (circle && (circlePlaying || circle.waiting)) circlePause();
   else if (seqPlaying) pauseSeq();
   else if (playing) pause();
   clearTimeout(saveTimer); if (!restoring) writeState();
@@ -3573,6 +4120,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 try { getCtx(); } catch (e) { say('Ta przeglądarka nie obsługuje odtwarzania dźwięku przez Web Audio.', true); }
 updateFx(); setLearnUI(); setPreroll(preroll);
 initParts();
+circSettingsUI();
 updateCanvasHeight();
 ui();
 setCollapsed(tracksCollapsed);

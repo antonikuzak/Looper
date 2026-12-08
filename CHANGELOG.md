@@ -2,6 +2,13 @@
 
 Najnowsze na górze. Daty i godziny według czasu polskiego.
 
+## 2026-12-08
+- **12 tonacji:** w karcie Tempo i tonacja przycisk „Ćwicz w 12 tonacjach”. Pętla otwartej części gra bez przerw
+  po kole kwintowym (w prawo C G D A… albo w lewo C F B Es…) i dalej w kółko; każda tonacja jak najbliżej oryginału
+  (najwyżej 6 półtonów, Fis/Ges w dół). W każdej tonacji ∞ (zmienia przycisk Następna ›, na końcu przejścia pętli)
+  albo 1–32 razy. Pasek nad transportem: tonacja, następna, powtórzenie, ‹ Poprzednia / Następna ›, Zakończ.
+  Tonacja nagrania (domyślnie C) do nazw, zapamiętana w części. Eksport MP3 jednego koła.
+
 ## 2026-11-08 (wieczór)
 - Zamknięcie kłódki zwija kartę Pętla i wyłącza lupę (gra cała pętla); otwarcie kłódki rozwija kartę.
 - **Lupa przejścia** w karcie Pętla: pozioma pigułka obok Dostrój A/B (0 = wyłączona, do 5 s). Gra w kółko końcówkę

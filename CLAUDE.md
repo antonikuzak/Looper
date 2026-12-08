@@ -10,7 +10,7 @@ Aplikacja PWA (jedna strona HTML, działa offline) do ćwiczenia na instrumencie
 z Dyktafonu na iPhonie i iPadzie. Właściciel to muzyk (saksofon), nie programista.
 Najważniejsze funkcje: pętla A–B, tempo −50…+50% bez zmiany wysokości, transpozycja −7…+7 półtonów,
 dowolna liczba śladów z nagrywaniem do każdego z nich, mikser (dB, mute, solo), części A/B/C
-z sekwencją (np. A×4, B×2), sesje, eksport MP3, kopia zapasowa.
+z sekwencją (np. A×4, B×2), ćwiczenie pętli w 12 tonacjach po kole kwintowym, sesje, eksport MP3, kopia zapasowa.
 
 - Adres: https://ybrfb59myp-arch.github.io/Looper/ (zainstalowana na ekranie początkowym iPhone'a i iPada)
 - Repozytorium: `ybrfb59myp-arch/Looper`, gałąź `main`, publikowana przez GitHub Pages
@@ -47,7 +47,7 @@ w razie potrzeby poproś właściciela o kliknięcie w Settings → Pages.
 
 | Ścieżka | Co to jest |
 |---|---|
-| `src/looper.html` | Cała aplikacja: HTML, CSS i JS (jeden plik, ok. 3500 linii). Zawiera znaczniki `/*DSP*/` i `/*MP4*/`. |
+| `src/looper.html` | Cała aplikacja: HTML, CSS i JS (jeden plik, ok. 4000 linii). Zawiera znaczniki `/*DSP*/` i `/*MP4*/`. |
 | `src/dsp.js` | Zmiana tempa i tonacji: `resampleLen`, `resampleGen`, `alignCopy`, `wsolaGen`. Wklejane w miejsce `/*DSP*/`. |
 | `src/mp4audio.js` | `mp4AacToAdts`: wyciąga dźwięk AAC z filmów MP4/MOV. Wklejane w miejsce `/*MP4*/`. |
 | `src/sw.js` | Szablon service workera z `__VERSION__`. |
@@ -107,7 +107,7 @@ komentarzami `/* ---------- nazwa ---------- */`.
 - Zmiana suwaka unieważnia render tylko otwartej części (`scheduleRender`).
 
 ### Części A/B/C i sekwencja
-- `parts[k] = { slots, R, renderDirty, A, B, loopOn, locked, paused, tune, lastRec, tempoPct, semi }`.
+- `parts[k] = { slots, R, renderDirty, A, B, loopOn, locked, paused, tune, lastRec, tempoPct, semi, key }`.
   Zmienne globalne (`slots`, `R`, `A`, `B`, …) odzwierciedlają otwartą część: `stashPart()` zapisuje je do
   `parts[curPart]`, `applyPart(k)` wczytuje. Id śladów są unikalne w całej sesji (`nextId`).
 - Sekwencja `sequence = [{p:'A', n:4}, …]` (n = 1…32), tryb `playMode` `'part'` albo `'seq'`.
@@ -122,6 +122,28 @@ komentarzami `/* ---------- nazwa ---------- */`.
   zatrzymania (`showSeqPlace`). Przeskoki −10/−5/+5/+10 na pauzie liczą miejsce przez `seqLocate(g)` (z pętli i temp,
   bez renderu; powyżej końca sekwencji zawija, poniżej zera staje na początku) i pokazują część, kreskę, czas
   i podświetlony klocek z licznikiem.
+
+### 12 tonacji (koło kwintowe, od 2026-12-08)
+- Sekcja `/* ---------- 12 keys … */`. Stan: `circle` (obiekt albo `null`), `circlePlaying`; ustawienia `circDir`
+  (1 = w prawo C G D…, −1 = w lewo C F B…) i `circN` (0 = ∞, 1…32) w localStorage; tonacja nagrania `origKey`
+  (0 = C … 11 = H) to pole `key` części (jak `tempoPct`), zapisywane w stanie sesji, pliku sesji i kopii.
+- Krok `i` = miejsce na kole (0 = oryginał, +1 = kwinta w górę). Przesunięcie `circSemis(i)` = 7·i półtonów
+  sprowadzone do −6…+5 (**tryton zawsze w dół**, życzenie właściciela). Nazwy w brzmieniu: `keyName`, Fis w prawo, Ges w lewo.
+- Render: tylko okno pętli z zapasem 0,3 s (`circWindow`, `circRenderWin` → `renderList(…, quiet)`), osobno dla każdej
+  tonacji, w tempie części; cache `circle.cache[0…11]` z limitem pamięci ok. 120 MB (`CIRC_BUDGET`, najbliższe tonacje
+  w kolejności grania: `circOrder`, `circFill` w tle). Pierwsza tonacja z paskiem postępu (`circEnsure`).
+- Granie: każda tonacja to **jedno źródło z natywną pętlą** (punkty w pełnych próbkach, bez dryfu), więc powtórzenia
+  są identyczne jak zwykła pętla. Zmiana tonacji tylko na końcu przejścia (`circTick`, co 60 ms, horyzont 0,8 s):
+  przenikanie 4 ms (`CIRC_X`). Przy stałej liczbie zmiana sama, przy ∞ dopiero po „Następna ›” (`circle.req`);
+  gdy kolejna tonacja nie jest gotowa, bieżąca gra dalej do następnego końca przejścia. Po ostatniej (F albo G) gra dalej w kółko.
+- `pos()` liczy miejsce w oryginale z `circPlace`. Zmiana pętli, tempa albo śladów w trakcie (`circSig`) → po 300 ms
+  spokoju wszystko przeliczane od nowa (`circRebuild`), granie wraca do A w tej samej tonacji.
+- Działa tylko w trybie Część; zmiana części, Sekwencja, nagrywanie, zmiana sesji kończą ćwiczenie (`circleEnd`).
+  Transport: ▶ pauza/wznowienie w tej samej tonacji, żółty ⏮ = od oryginału, −10…+10 i stuknięcie w przebieg = skok w pętli.
+  Suwak transpozycji i lupa są wtedy wyłączone. Pasek `#circBar` nad transportem: tonacja, przesunięcie, następna
+  („za chwilę” = zmiana już zaplanowana), licznik powtórzeń, ‹ Poprzednia / Następna ›, Zakończ.
+- Eksport MP3 „12 tonacji” (`renderCircleMix`): jedno pełne koło od oryginału w wybranym kierunku, każda tonacja
+  `circN` razy (∞ → 2), przez te same głośności i limiter, tonacje sklejone przenikaniem 4 ms.
 
 ### Nagrywanie
 - `rec-worklet.js` wysyła paczki po 4096 próbek z numerem ramki; nagranie jest układane na osi czasu
@@ -152,11 +174,12 @@ komentarzami `/* ---------- nazwa ---------- */`.
   - `s<sid>-data-<id>` → nagranie śladu: `{ kind:'file', name, data }` (oryginalny plik) albo
     `{ kind:'pcm', sr, name, data: Int16 }` (nagranie z mikrofonu)
 - Stan sesji v4: `{ v:4, nextId, tempoPct, semi, curPart, playMode, sequence, parts: { A|B|C: { A, B, loopOn,
-  locked, tempoPct, semi, slots: [{ id, name, vol, trim, offset, has, mute, solo }] } } }`.
+  locked, tempoPct, semi, key, slots: [{ id, name, vol, trim, offset, has, mute, solo }] } } }` (`key` = tonacja nagrania
+  dla 12 tonacji, brak = C; celowo poza `contentSig`, żeby stare sesje nie dostały nagle przypomnień o kopii).
   Górne `tempoPct/semi` = otwarta część (zgodność wstecz). **Migracje** (`loadSession`): v1 (`track0/track1/state`),
   v2 (`state2`), v3 (jedna część) i v4 bez tempa w częściach, gdzie każda część dziedziczy wspólne tempo.
 - Ustawienia w localStorage: `looper.learnMs`, `looper.preroll`, `looper.fxCollapsed`, `looper.tracksCollapsed`,
-  `looper.seqCollapsed`, `looper.loopCollapsed`, `looper.mixHidden`.
+  `looper.seqCollapsed`, `looper.loopCollapsed`, `looper.mixHidden`, `looper.circleDir`, `looper.circleN`.
 - **Przypomnienia o kopiach** (dane w indeksie `sessions`): każda sesja na liście ma `edited` (czas ostatniej prawdziwej
   zmiany: `noteEdits` porównuje skrót `contentSig` stanu, czyli pętle, mikser, tempo, ślady i sekwencję; samo słuchanie,
   zmiana części czy kłódka się nie liczą; `saveSlotData` też ustawia `edited`), `sig`, `copied` (czas kopii, która ją
@@ -222,6 +245,12 @@ komentarzami `/* ---------- nazwa ---------- */`.
   (iOS wymaga stuknięcia, Safari nie ma zapisu plików przez stronę). Właściciel wybrał: kopia **samej opuszczanej
   sesji** przy wyjściu z niej (i przy starcie, zamiast „przy zamknięciu”, którego nie da się obsłużyć) plus
   przypomnienie o pełnej kopii co 7 dni. Automatyczne wysyłanie do Dropboxa/Google Drive omówione, nie wybrane.
+- **12 tonacji** (2026-12-03, wdrożone 2026-12-08, pomysł właściciela): jeden przycisk „Ćwicz w 12 tonacjach” w karcie
+  Tempo i tonacja; kierunek w prawo/w lewo po kole kwintowym; transpozycja zawsze jak najbliżej oryginału. Właściciel
+  wybrał: domyślnie ∞ (tonację zmienia przycisk Następna, na końcu przejścia pętli, plus Poprzednia) albo stała liczba
+  1–32 (zmiana sama); **bez przerwy** między tonacjami; **w kółko**; Fis/Ges **w dół**; nazwy tonacji „nieważne”, więc
+  zostało: wybór tonacji nagrania (domyślnie C), nazwy w brzmieniu; eksport MP3 jednego koła (∞ → 2 razy). Start zawsze
+  od oryginału. Na razie tylko w trybie Część (sekcja A albo inna), bez Sekwencji i bez nagrywania w trakcie.
 
 ## Ograniczenia i odpowiedzi na częste pytania
 
@@ -258,6 +287,8 @@ Zostały (zaczynać po „działamy”):
   W kodzie jest już `zoomed`/`view`/`fitZoom` po dawnym przycisku „Powiększ”.
 - Inne propozycje z listy, których nie wybrał (na później): zapisane pętle, trener tempa, strojenie w centach,
   przerwa między powtórzeniami, pedał Bluetooth (strzałki na klawiaturze przesuwają teraz A/B), notatka do sesji.
+- Możliwe rozszerzenia 12 tonacji (nieuzgodnione): w Sekwencji, z nagrywaniem, inne kolejności (półtonami, całymi tonami),
+  nazwy pod saksofon altowy/tenorowy.
 
 ## Rozważane i odłożone
 
